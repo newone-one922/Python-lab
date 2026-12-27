@@ -1,0 +1,45 @@
+def is_prime(n):
+    if n < 2:
+        return False
+
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+
+    return True
+
+
+low = int(input("Enter lower limit: "))
+high = int(input("Enter upper limit: "))
+
+a = 0
+b = 1
+fib = []
+
+# Generate Fibonacci series
+while a <= high:
+    if a >= low:
+        fib.append(a)
+
+    a, b = b, a + b
+
+print("Fibonacci numbers:", fib)
+
+# Count odd, even and prime numbers
+odd = 0
+even = 0
+prime = 0
+
+for n in fib:
+
+    if n % 2 != 0:
+        odd += 1
+    else:
+        even += 1
+
+    if is_prime(n):
+        prime += 1
+
+print("Odd count:", odd)
+print("Even count:", even)
+print("Prime count:", prime)
