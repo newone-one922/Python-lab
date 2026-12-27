@@ -1,0 +1,45 @@
+r = int(input("Enter rows: "))
+c = int(input("Enter columns: "))
+
+A = []
+B = []
+
+print("Enter matrix A:")
+for i in range(r):
+    row = []
+    for j in range(c):
+        row.append(int(input()))
+    A.append(row)
+
+print("Enter matrix B:")
+for i in range(r):
+    row = []
+    for j in range(c):
+        row.append(int(input()))
+    B.append(row)
+
+choice = input("Enter + or -: ")
+
+result = []
+
+if choice == "+":
+    for i in range(r):
+        row = []
+        for j in range(c):
+            row.append(A[i][j] + B[i][j])
+        result.append(row)
+
+elif choice == "-":
+    for i in range(r):
+        row = []
+        for j in range(c):
+            row.append(A[i][j] - B[i][j])
+        result.append(row)
+
+else:
+    print("Invalid choice")
+
+if choice == "+" or choice == "-":
+    print("Result:")
+    for row in result:
+        print(*row)
