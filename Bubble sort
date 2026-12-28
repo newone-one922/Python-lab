@@ -1,0 +1,14 @@
+def bubble_sort(prices):
+    n = len(prices)
+    for i in range(n - 1):
+        for j in range(n - i - 1):
+            if prices[j] > prices[j + 1]:
+                prices[j], prices[j + 1] = prices[j + 1], prices[j]
+        print("After pass", i + 1, ":", prices)
+    return prices
+prices = list(map(int, input("Enter market prices: ").split()))
+sorted_prices = bubble_sort(prices)
+print("Sorted prices:", sorted_prices)
+if sorted_prices:
+    print("Lowest price:", sorted_prices[0])
+    print("Highest price:", sorted_prices[-1])
