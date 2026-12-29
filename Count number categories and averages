@@ -1,0 +1,71 @@
+def is_prime(n):
+    if n < 2:
+        return False
+
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+
+    return True
+
+
+numbers = []
+
+# Taking input
+while True:
+    value = input("Enter a number (or end to stop): ")
+
+    if value.lower() == "end":
+        break
+
+    try:
+        numbers.append(int(value))
+    except ValueError:
+        print("Invalid input! Enter an integer.")
+
+
+# Creating categories
+odd = []
+even = []
+positive = []
+negative = []
+prime = []
+
+# Classifying numbers
+for n in numbers:
+
+    if n % 2 != 0:
+        odd.append(n)
+
+    if n % 2 == 0:
+        even.append(n)
+
+    if n > 0:
+        positive.append(n)
+
+    if n < 0:
+        negative.append(n)
+
+    if is_prime(n):
+        prime.append(n)
+
+
+# Displaying results
+categories = {
+    "Odd": odd,
+    "Even": even,
+    "Positive": positive,
+    "Negative": negative,
+    "Prime": prime
+}
+
+for name, values in categories.items():
+
+    count = len(values)
+
+    if count > 0:
+        average = sum(values) / count
+    else:
+        average = "N/A"
+
+    print(name, ": Count =", count, ", Average =", average)
