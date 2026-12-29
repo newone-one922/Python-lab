@@ -1,0 +1,14 @@
+import math
+def pentagon(a):
+    return 0.25 * math.sqrt(5 * (5 + 2 * math.sqrt(5))) * a ** 2
+def hexagon(a):
+    return (3 * math.sqrt(3) / 2) * a ** 2
+def octagon(a):
+    return 2 * (1 + math.sqrt(2)) * a ** 2
+def decagon(a):
+    return (5 / 2) * a ** 2 * math.sqrt(5 + 2 * math.sqrt(5))
+a = float(input("Enter side length in cm: "))
+print("Pentagon area:", round(pentagon(a), 2), "cm^2")
+print("Hexagon area:", round(hexagon(a), 2), "cm^2")
+print("Octagon area:", round(octagon(a), 2), "cm^2")
+print("Decagon area:", round(decagon(a), 2), "cm^2")
