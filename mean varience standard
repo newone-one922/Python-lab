@@ -1,0 +1,16 @@
+import math
+def mean(values):
+    return sum(values) / len(values)
+def variance(values):
+    m = mean(values)
+    return sum((x - m) ** 2 for x in values) / len(values)
+def standard_deviation(values):
+    return math.sqrt(variance(values))
+n = int(input("Enter number of innings: "))
+scores = []
+for i in range(n):
+    scores.append(float(input(f"Enter score for innings {i + 1}: ")))
+print("Scores:", scores)
+print("Mean:", mean(scores))
+print("Variance:", variance(scores))
+print("Standard deviation:", standard_deviation(scores))
